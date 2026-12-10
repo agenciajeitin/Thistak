@@ -83,6 +83,8 @@ a,
 
 /* Barra superior integrada na borda preta (Esquerda | Centro | Direita) */
 .os-topbar {
+  position: relative;
+  z-index: 120;
   height: 36px;
   flex-shrink: 0;
   padding: 0 10px;

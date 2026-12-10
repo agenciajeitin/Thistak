@@ -1,5 +1,5 @@
 import { execFileSync, spawnSync } from "node:child_process";
-import { existsSync } from "node:fs";
+import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -124,6 +124,14 @@ if (buildRes.status !== 0) {
 console.log(`\n[5/5] Registrando versao ${nextTag}...`);
 const tagMsg = customMessage || `Release ${nextTag}`;
 git(["tag", "-a", nextTag, "-m", tagMsg], prodDir);
+
+const dataDir = path.join(rootDir, "data");
+mkdirSync(dataDir, { recursive: true });
+writeFileSync(
+  path.join(dataDir, "release-meta.json"),
+  JSON.stringify({ version: nextTag, releasedAt: Date.now(), acknowledged: false }, null, 2),
+  "utf-8"
+);
 
 console.log("");
 console.log("==============================================================");

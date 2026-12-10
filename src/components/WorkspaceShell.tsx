@@ -256,6 +256,7 @@ export function WorkspaceShell({ initialRouteAppId = null }: WorkspaceShellProps
     <div className={`viewport-frame ${state.theme === "dark" ? "theme-dark" : ""}`}>
       <TopBar
         theme={state.theme}
+        pageActive={pageActive}
         onToggleTheme={handleToggleTheme}
         onShowDesktop={() => {
           setLauncherOpen(false);

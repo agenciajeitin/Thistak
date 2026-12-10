@@ -12,6 +12,7 @@ env-prod/
 data/workspace-state.json
 data/workspace-state.test.json
 data/workspace-state.*.bak.json
+data/release-meta.json
 public/uploads/
 
 # TypeScript cache & logs
