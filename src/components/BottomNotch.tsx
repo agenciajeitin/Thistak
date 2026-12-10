@@ -278,18 +278,21 @@ export function BottomNotch({
         ref={notchRef}
         aria-label="Apps"
       >
-        {/* Notch recolhido: apenas a curvinha contínua + setinha grudada na borda (zero emendas) */}
+        {/* Notch recolhido: menor, mais arredondado e fundido sem quebra na borda inferior */}
         <span className="notch-chevron" aria-hidden="true">
           <svg
             className="notch-wave-bg"
-            width="84"
-            height="16"
-            viewBox="0 0 84 16"
+            width="66"
+            height="15"
+            viewBox="0 0 66 15"
             fill="none"
           >
-            <path d="M0 16 C12 16 14 1 26 1 H58 C70 1 72 16 84 16 Z" fill="#0b0c0e" />
+            <path
+              d="M 0 15 L 0 13 C 11 13, 15 1.5, 27 1.5 L 39 1.5 C 51 1.5, 55 13, 66 13 L 66 15 Z"
+              fill="var(--bezel-bg)"
+            />
           </svg>
-          <ChevronUp className="relative z-10 mt-[2px] h-[11px] w-[11px]" strokeWidth={2.5} />
+          <ChevronUp className="relative z-10 mt-[1px] h-[10px] w-[10px]" strokeWidth={2.5} />
         </span>
 
         {/* Apps, pastas e botão Todos os Apps */}
