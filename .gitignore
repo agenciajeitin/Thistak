@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Next.js build output
+.next/
+out/
+
+# Production worktree (mantido isolado na branch main)
+env-prod/
+
+# Dados locais e uploads dos usuários (preservados fora do Git)
+data/workspace-state.json
+data/workspace-state.test.json
+data/workspace-state.*.bak.json
+public/uploads/
+
+# TypeScript cache & logs
+tsconfig.tsbuildinfo
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Env secrets
+.env*.local
