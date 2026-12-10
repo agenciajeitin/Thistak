@@ -8,7 +8,8 @@ const rootDir = path.resolve(__dirname, "..");
 const prodDir = path.join(rootDir, "env-prod");
 const prodState = path.join(rootDir, "data", "workspace-state.json");
 const nextBin = path.join(rootDir, "node_modules", "next", "dist", "bin", "next");
-const forceRebuild = process.argv.includes("--rebuild");
+const forceRebuild = process.argv.includes("--rebuild") || process.argv.includes("--build-only");
+const buildOnly = process.argv.includes("--build-only");
 
 function runGit(args, cwd = rootDir) {
   return execFileSync("git", args, { cwd, encoding: "utf-8" }).trim();
@@ -39,6 +40,11 @@ if (forceRebuild || !existsSync(buildIdPath)) {
     console.error("[ORIGINAL] Falha ao compilar a versao de producao.");
     process.exit(buildRes.status ?? 1);
   }
+}
+
+if (buildOnly) {
+  console.log("[ORIGINAL] Build de producao concluido com sucesso em env-prod/.next");
+  process.exit(0);
 }
 
 let versionLabel = "main";
