@@ -278,6 +278,28 @@ export function BottomNotch({
         ref={notchRef}
         aria-label="Apps"
       >
+        {/* Cantos côncavos que fundem o notch aberto diretamente à borda inferior (uma peça só) */}
+        <svg
+          className="notch-fillet notch-fillet--left"
+          width="16"
+          height="16"
+          viewBox="0 0 16 16"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path d="M16 0 V16 H0 A16 16 0 0 0 16 0 Z" fill="var(--bezel-bg)" />
+        </svg>
+        <svg
+          className="notch-fillet notch-fillet--right"
+          width="16"
+          height="16"
+          viewBox="0 0 16 16"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path d="M0 0 V16 H16 A16 16 0 0 1 0 0 Z" fill="var(--bezel-bg)" />
+        </svg>
+
         {/* Notch recolhido: menor, mais arredondado e fundido sem quebra na borda inferior */}
         <span className="notch-chevron" aria-hidden="true">
           <svg

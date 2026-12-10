@@ -71,7 +71,44 @@ export function WorkspaceShell({ initialRouteAppId = null }: WorkspaceShellProps
   const [openFolderId, setOpenFolderId] = useState<string | null>(null);
   const [autoFocusFolderRename, setAutoFocusFolderRename] = useState(false);
   const [pinnedDockIds, setPinnedDockIds] = useState<string[]>([]);
+  const [contextMenu, setContextMenu] = useState<{ x: number; y: number } | null>(null);
   const pageActive = usePageActive();
+
+  useEffect(() => {
+    if (!contextMenu) return;
+    const close = () => setContextMenu(null);
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") close();
+    };
+    window.addEventListener("pointerdown", close);
+    window.addEventListener("keydown", onKeyDown);
+    window.addEventListener("resize", close);
+    return () => {
+      window.removeEventListener("pointerdown", close);
+      window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("resize", close);
+    };
+  }, [contextMenu]);
+
+  const handleContextMenu = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
+    const target = e.target as HTMLElement | null;
+    if (
+      target &&
+      (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.isContentEditable)
+    ) {
+      return;
+    }
+    e.preventDefault();
+    const menuWidth = 200;
+    const menuHeight = 140;
+    const pad = 12;
+    const maxX = Math.max(pad, window.innerWidth - menuWidth - pad);
+    const maxY = Math.max(pad, window.innerHeight - menuHeight - pad);
+    setContextMenu({
+      x: Math.min(Math.max(pad, e.clientX), maxX),
+      y: Math.min(Math.max(pad, e.clientY), maxY)
+    });
+  }, []);
 
   const userProfile = state.profile || DEFAULT_USER_PROFILE;
 
@@ -253,7 +290,10 @@ export function WorkspaceShell({ initialRouteAppId = null }: WorkspaceShellProps
     state.openAppIds.length > 0 || launcherOpen || Boolean(activeFolder);
 
   return (
-    <div className={`viewport-frame ${state.theme === "dark" ? "theme-dark" : ""}`}>
+    <div
+      onContextMenu={handleContextMenu}
+      className={`viewport-frame ${state.theme === "dark" ? "theme-dark" : ""}`}
+    >
       <TopBar
         theme={state.theme}
         pageActive={pageActive}
@@ -261,6 +301,7 @@ export function WorkspaceShell({ initialRouteAppId = null }: WorkspaceShellProps
         onShowDesktop={() => {
           setLauncherOpen(false);
           setOpenFolderId(null);
+          setContextMenu(null);
           setOpenAndFocused(() => ({ openAppIds: [], focusedAppId: null }));
           syncUrl(null);
         }}
@@ -362,6 +403,22 @@ export function WorkspaceShell({ initialRouteAppId = null }: WorkspaceShellProps
           onMergeIntoFolder={handleMergeIntoFolder}
         />
       </main>
+
+      {/* Menu de botão direito do sistema (box limpo na cor do sistema, vazio por enquanto) */}
+      {contextMenu && (
+        <div
+          role="menu"
+          aria-label="Menu do sistema"
+          onPointerDown={(e) => e.stopPropagation()}
+          onContextMenu={(e) => e.preventDefault()}
+          style={{ left: `${contextMenu.x}px`, top: `${contextMenu.y}px` }}
+          className={`fixed z-[150] min-h-[120px] w-[200px] rounded-2xl border p-2 shadow-2xl transition-colors ${
+            state.theme === "dark"
+              ? "border-white/12 bg-[#12141a] text-white"
+              : "border-black/10 bg-[#f4f4f1] text-[#111318]"
+          }`}
+        />
+      )}
     </div>
   );
 }
