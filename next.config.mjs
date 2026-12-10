@@ -1,6 +1,13 @@
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const tracingRoot = process.env.THISTAK_DATA_ROOT?.trim() || __dirname;
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  outputFileTracingRoot: path.resolve(tracingRoot),
   allowedDevOrigins: [
     "notezin.tail35b4f7.ts.net",
     "*.ts.net",
