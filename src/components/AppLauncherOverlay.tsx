@@ -164,7 +164,30 @@ export function AppLauncherOverlay({
             : "border-black/10 bg-white text-neutral-950"
         }`}
       >
-        {/* Grade limpa com respiro superior para nunca cortar a primeira linha de apps */}
+        {/* Grade limpa com respiro superior (ou estado vazio quando ainda não há apps) */}
+        {items.length === 0 ? (
+          <div
+            className="flex flex-1 flex-col items-center justify-center gap-2 text-center select-none"
+            onPointerDown={(e) => {
+              if (e.target === e.currentTarget) onClose();
+            }}
+          >
+            <div
+              className={`text-sm font-semibold tracking-tight ${
+                isDark ? "text-white/80" : "text-neutral-800"
+              }`}
+            >
+              Nenhum app instalado ainda
+            </div>
+            <div
+              className={`text-xs ${
+                isDark ? "text-white/45" : "text-neutral-500"
+              }`}
+            >
+              Seus apps aparecerão aqui conforme forem criados
+            </div>
+          </div>
+        ) : (
         <div
           className="grid flex-1 content-start grid-cols-3 gap-6 overflow-y-auto px-3 pt-4 pb-6 sm:grid-cols-4 md:grid-cols-6"
           onPointerDown={(e) => {
@@ -351,6 +374,7 @@ export function AppLauncherOverlay({
             );
           })}
         </div>
+        )}
       </div>
     </div>
   );

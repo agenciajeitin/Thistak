@@ -186,14 +186,15 @@ a,
   right: -19.5px;
 }
 
-/* Janela interna arredondada sem linhas brancas na borda */
+/* Janela interna arredondada limpa (Light / Dark) */
 .stage-screen {
   position: relative;
   flex: 1;
   width: 100%;
   min-height: 0;
   border-radius: var(--screen-radius);
-  background: var(--bezel-bg);
+  background: var(--screen-bg);
+  color: #111318;
   overflow: hidden;
   border: 0;
   outline: 0;
@@ -204,7 +205,8 @@ a,
 }
 
 .viewport-frame.theme-dark .stage-screen {
-  background: var(--bezel-bg);
+  background: #12141a;
+  color: #f5f6f8;
   box-shadow: none;
 }
 

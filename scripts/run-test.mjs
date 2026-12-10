@@ -1,20 +1,34 @@
 import { spawn } from "node:child_process";
-import { copyFileSync, existsSync, mkdirSync } from "node:fs";
+import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, "..");
 const dataDir = path.join(rootDir, "data");
-const prodState = path.join(dataDir, "workspace-state.json");
 const testState = path.join(dataDir, "workspace-state.test.json");
 const nextBin = path.join(rootDir, "node_modules", "next", "dist", "bin", "next");
 
 mkdirSync(dataDir, { recursive: true });
 
-if (!existsSync(testState) && existsSync(prodState)) {
-  copyFileSync(prodState, testState);
-  console.log("[TESTE] Banco de testes inicializado a partir do sistema original (data/workspace-state.test.json).");
+if (!existsSync(testState)) {
+  writeFileSync(
+    testState,
+    JSON.stringify(
+      {
+        openAppIds: [],
+        focusedAppId: null,
+        theme: "light",
+        dockItems: [],
+        windows: {},
+        apps: {}
+      },
+      null,
+      2
+    ),
+    "utf-8"
+  );
+  console.log("[TESTE] Banco de testes zerado criado em data/workspace-state.test.json.");
 }
 
 console.log("");

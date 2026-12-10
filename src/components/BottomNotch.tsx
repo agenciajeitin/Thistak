@@ -398,8 +398,8 @@ export function BottomNotch({
               );
             })}
 
-            {/* Separador sutil + Botão "Todos os Apps" (setinha grossa arredondada para cima) */}
-            <li className="dock-separator" aria-hidden="true" />
+            {/* Separador sutil (apenas quando houver apps) + Botão "Todos os Apps" */}
+            {items.length > 0 && <li className="dock-separator" aria-hidden="true" />}
             <li className={`dock-item ${launcherOpen ? "is-active" : ""}`}>
               <span className="dock-tooltip">Todos os Apps</span>
               <button
